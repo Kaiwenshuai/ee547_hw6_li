@@ -1,0 +1,18 @@
+<article class="paper-card" data-arxiv-id="{{ paper.arxiv_id }}">
+    <header>
+        <h3 style="margin-bottom: 0.25rem;">
+            <a href="{{ url_for('paper_detail_page', arxiv_id=paper.arxiv_id) }}">
+                {{ paper.title }}
+            </a>
+        </h3>
+    </header>
+
+    <p style="margin-bottom: 0.25rem;">
+        {{ paper.authors | join(', ') }}
+    </p>
+    <p style="margin-bottom: 0.5rem;">
+        {{ paper.published }}
+    </p>
+
+    <div class="paper-detail" style="display:none"></div>
+</article>

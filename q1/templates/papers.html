@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Papers - ArXiv Browser{% endblock %}
+
+{% block content %}
+<section>
+    <h1>Papers</h1>
+
+    <label for="category-select">Category</label>
+    <select id="category-select" name="category">
+        {% for c in categories %}
+            <option value="{{ c }}" {% if c == category %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+    </select>
+
+    <div id="paper-list">
+        {% if papers %}
+            {% for paper in papers %}
+                {% include '_paper_card.html' %}
+            {% endfor %}
+        {% else %}
+            <p>No papers found for this category.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

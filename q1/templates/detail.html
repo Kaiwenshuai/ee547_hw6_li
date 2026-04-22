@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ paper.title }} - ArXiv Browser{% endblock %}
+
+{% block content %}
+<article>
+    <h1>{{ paper.title }}</h1>
+
+    <p>
+        {{ paper.authors | join(', ') }} · {{ paper.published }}
+    </p>
+
+    <p>{{ paper.abstract }}</p>
+
+    <p>
+        <strong>Categories:</strong> {{ paper.categories | join(', ') }}
+    </p>
+
+    <p>
+        <a href="https://arxiv.org/abs/{{ paper.arxiv_id }}" target="_blank" rel="noopener">
+            View on arxiv.org →
+        </a>
+    </p>
+</article>
+{% endblock %}
